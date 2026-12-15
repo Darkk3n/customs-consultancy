@@ -1,5 +1,7 @@
 ---
+import logo from "@/assets/logo-white.png";
 import { SITE_NAME } from "@/consts";
+import { Image } from "astro:assets";
 
 const year = new Date().getFullYear();
 ---
@@ -11,14 +13,7 @@ const year = new Date().getFullYear();
 		class="flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left"
 	>
 		<div class="flex flex-col sm:flex-row items-center gap-4">
-			<img
-				src="/Logo2.svg"
-				alt=""
-				width="344"
-				height="214"
-				loading="lazy"
-				class="w-24 h-auto rounded-lg"
-			/>
+			<Image src={logo} alt="" width={192} class="w-20 h-auto" />
 			<div>
 				<p class="font-bold text-lg tracking-tight">{SITE_NAME}</p>
 				<p class="text-sm text-muted">
