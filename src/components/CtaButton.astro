@@ -1,13 +1,14 @@
 ---
 // CtaButton.astro — shared WhatsApp call-to-action used across service sections
 import { Icon } from "astro-icon/components";
+import { WHATSAPP_URL } from "@/consts";
 
 interface Props {
 	href?: string;
 	className?: string;
 }
 
-const { href = "https://wa.me/5212294639014", className } = Astro.props;
+const { href = WHATSAPP_URL, className } = Astro.props;
 ---
 
 <a

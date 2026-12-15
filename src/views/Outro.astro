@@ -3,6 +3,7 @@ import ProfileTitle from "@/components/ProfileTitle.astro";
 import SectionContainer from "@/components/SectionContainer.astro";
 import SocialMediaIcon from "@/components/SocialMediaIcon.astro";
 import { Image } from "astro:assets";
+import { WHATSAPP_URL } from "@/consts";
 ---
 
 <SectionContainer split band>
@@ -47,7 +48,7 @@ import { Image } from "astro:assets";
 		>
 			<SocialMediaIcon
 				iconName="fa6-brands:whatsapp"
-				link="https://wa.me/5212294639014"
+				link={WHATSAPP_URL}
 			/>
 			<SocialMediaIcon
 				iconName="fa6-brands:facebook"
