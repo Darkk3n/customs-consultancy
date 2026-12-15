@@ -12,7 +12,7 @@ Single-page static marketing site for **Jurídico Aduanero AGS**, a Mexican cust
 - `pnpm build` — static build to `dist/`
 - `pnpm preview` — serve the built site
 - `pnpm check` — `astro check` (TypeScript / Astro diagnostics; this is the main correctness check)
-- `pnpm lint` — `eslint .` (note: there is currently no `eslint.config.*` in the repo, so this will not work until one is added)
+- `pnpm lint` — `eslint .` with `eslint.config.js` (flat config: `@eslint/js` + `typescript-eslint` + `eslint-plugin-astro` recommended rules; lints `.astro` frontmatter and markup as well as TS/JS; ignores `dist/`, `.astro/`, `src_legacy/`). Lint a single file with `pnpm exec eslint <path>`.
 
 There is no test suite.
 
