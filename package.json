@@ -29,6 +29,7 @@
 		"@iconify-json/fa6-solid": "^1.2.4",
 		"@tailwindcss/vite": "^4.2.2",
 		"eslint": "^9.25.0",
+		"eslint-plugin-astro": "^3.2.3",
 		"globals": "^16.0.0",
 		"tailwindcss": "^4.2.2",
 		"typescript": "~5.8.3",
