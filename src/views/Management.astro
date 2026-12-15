@@ -1,11 +1,12 @@
 ---
 import ArrowContainer from "@/components/ArrowContainer.astro";
+import CtaButton from "@/components/CtaButton.astro";
 import SectionContainer from "@/components/SectionContainer.astro";
 import { Image } from "astro:assets";
 ---
 
-<SectionContainer reverse split className="text-white">
-	<section class="w-full md:w-1/2 space-y-4 text-sm sm:text-base md:text-xl">
+<SectionContainer reverse split>
+	<section class="w-full md:w-1/2 space-y-4 text-base md:text-lg">
 		<ArrowContainer
 			text="Gestión y resolución de procedimientos administrativos aduaneros"
 			icon="ManagementIndividualIcon"
@@ -15,7 +16,7 @@ import { Image } from "astro:assets";
 			administrativos aduaneros, incluyendo:
 		</p>
 
-		<ul class="list-disc list-inside space-y-2 text-left">
+		<ul class="list-disc pl-5 space-y-2 marker:text-accent">
 			<li>Depósito ante la Aduana de Mercancías.</li>
 			<li>Recuperación de mercancías que causaron abandono.</li>
 			<li>Liberación de contenedores y vehículos.</li>
@@ -38,18 +39,10 @@ import { Image } from "astro:assets";
 		<Image
 			src="/RealManagement.webp"
 			alt="gestion aduanera"
-			height={500}
-			width={500}
+			width={1366}
+			height={930}
+			class="w-full h-auto rounded-xl shadow-lg shadow-black/30"
 		/>
-		<div class="bg-gray-900 rounded text-center w-full max-w-md">
-			<a
-				href="https://wa.me/5212294639014"
-				target="_blank"
-				class="block p-4 md:p-5 hover:bg-gray-800 transition"
-			>
-				¿Necesita apoyo en un procedimiento administrativo? Contáctanos para
-				obtener más información
-			</a>
-		</div>
+		<CtaButton className="max-w-md">¿Necesita apoyo en un procedimiento administrativo? Contáctanos para obtener más información</CtaButton>
 	</section>
 </SectionContainer>

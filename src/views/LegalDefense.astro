@@ -1,11 +1,12 @@
 ---
 import ArrowContainer from "@/components/ArrowContainer.astro";
+import CtaButton from "@/components/CtaButton.astro";
 import SectionContainer from "@/components/SectionContainer.astro";
 import { Image } from "astro:assets";
 ---
 
-<SectionContainer split className="text-white">
-	<section class="w-full md:w-1/2 space-y-4 text-sm sm:text-base md:text-xl">
+<SectionContainer split band>
+	<section class="w-full md:w-1/2 space-y-4 text-base md:text-lg">
 		<ArrowContainer
 			text="Defensa legal ante actos y resoluciones definitivas de autoridad aduanera."
 			icon="LegalDefenseIndividualIcon"
@@ -15,7 +16,7 @@ import { Image } from "astro:assets";
 			definimos una estrategia legal robusta para conseguir el mejor resultado
 			posible. Ofrecemos:
 		</p>
-		<ul class="list-disc list-inside space-y-2 text-left">
+		<ul class="list-disc pl-5 space-y-2 marker:text-accent">
 			<li>
 				Recursos de Revocación para impugnar actos de autoridad aduanera
 				definitivos y determinantes de créditos fiscales.
@@ -29,22 +30,15 @@ import { Image } from "astro:assets";
 				autoridades aduaneras.
 			</li>
 		</ul>
-		<div class="bg-gray-900 rounded text-center">
-			<a
-				href="https://wa.me/5212294639014"
-				target="_blank"
-				class="block p-4 md:p-5 hover:bg-gray-800 transition"
-			>
-				¿Buscas defensa legal especializada? Consulta cómo podemos ayudarte
-			</a>
-		</div>
+		<CtaButton>¿Buscas defensa legal especializada? Consulta cómo podemos ayudarte</CtaButton>
 	</section>
 	<section class="w-full md:w-1/2 flex justify-center">
 		<Image
 			src="/LegalDefense.webp"
 			alt="defensa legal"
-			height={500}
-			width={500}
+			width={1366}
+			height={813}
+			class="w-full h-auto rounded-xl shadow-lg shadow-black/30"
 		/>
 	</section>
 </SectionContainer>

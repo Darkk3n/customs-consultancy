@@ -3,13 +3,13 @@ import SectionContainer from "@/components/SectionContainer.astro";
 import { Image } from "astro:assets";
 ---
 
-<SectionContainer split className="items-center text-white">
+<SectionContainer split className="items-center">
 	<section class="w-full md:w-1/2 space-y-3">
-		<p class="text-2xl sm:text-3xl md:text-5xl font-bold">
+		<h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
 			JURÍDICO ADUANERO AGS
-		</p>
+		</h1>
 
-		<p class="text-sm sm:text-base md:text-2xl text-justify">
+		<p class="text-lg md:text-xl text-muted">
 			Es un Despacho Jurídico que ofrece servicios de Asesoría y Defensa Legal
 			en Materia Aduanera y de Comercio Exterior.
 		</p>
@@ -19,9 +19,9 @@ import { Image } from "astro:assets";
 		<Image
 			src="/Services4.webp"
 			alt="introduccion"
-			width="600"
-			height="400"
-			class="rounded-lg shadow-xl"
+			width="1150"
+			height="768"
+			class="w-full h-auto rounded-xl shadow-lg shadow-black/30"
 		/>
 	</section>
 </SectionContainer>

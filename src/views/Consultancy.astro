@@ -1,11 +1,12 @@
 ---
 import ArrowContainer from "@/components/ArrowContainer.astro";
+import CtaButton from "@/components/CtaButton.astro";
 import SectionContainer from "@/components/SectionContainer.astro";
 import { Image } from "astro:assets";
 ---
 
-<SectionContainer reverse split className="text-white">
-	<section class="w-full md:w-1/2 text-justify space-y-4">
+<SectionContainer reverse split>
+	<section class="w-full md:w-1/2 space-y-4">
 		<ArrowContainer
 			text="Capacitación y actualización en materia aduanera y de comercio exterior."
 			icon="TrainingIndividualIcon"
@@ -18,17 +19,15 @@ import { Image } from "astro:assets";
 			Los cursos están diseñados para agregar valor a tus operaciones y ayudarte
 			a manejar cualquier situación compleja que surja en el entorno aduanero.
 		</div>
-		<div class="bg-gray-900 p-2 text-center">
-			<a
-				href="https://wa.me/5212294639014"
-				target="_blank"
-				class="block p-4 md:p-5 rounded hover:bg-gray-800 transition"
-			>
-				¿Te interesa capacitarte? Conoce más sobre nuestros cursos
-			</a>
-		</div>
+		<CtaButton>¿Te interesa capacitarte? Conoce más sobre nuestros cursos</CtaButton>
 	</section>
-	<section class="w-full md:w-1/2 mt-6 md:mt-0 md:ml-6">
-		<Image src="/Consultancy.webp" alt="consultoria" height={500} width={500} />
+	<section class="w-full md:w-1/2 flex items-center">
+		<Image
+			src="/Consultancy.webp"
+			alt="consultoria"
+			width={1366}
+			height={768}
+			class="w-full h-auto rounded-xl shadow-lg shadow-black/30"
+		/>
 	</section>
 </SectionContainer>

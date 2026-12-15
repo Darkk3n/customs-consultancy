@@ -4,6 +4,8 @@ interface Props {
 	split?: boolean;
 	centered?: boolean;
 	reverse?: boolean;
+	/** Paint a full-width tinted background band behind the section */
+	band?: boolean;
 	className?: string;
 }
 
@@ -11,16 +13,23 @@ const {
 	split = false,
 	centered = false,
 	reverse = false,
+	band = false,
 	className,
 } = Astro.props;
 ---
 
 <section
 	class:list={[
-		"w-full px-4 md:px-8 mt-10",
-		split ? "flex flex-col md:flex-row gap-8" : "flex flex-col gap-6",
+		"relative isolate w-full px-4 md:px-8 py-12 md:py-20",
+		split
+			? "flex flex-col md:flex-row gap-8 md:gap-12"
+			: "flex flex-col gap-6",
 		split && reverse && "md:flex-row-reverse",
 		centered && "items-center text-center",
+		// Full-bleed band: the pseudo-element spans the viewport while content stays in the max-w container.
+		// Horizontal overflow is clipped on <main> in Layout.astro.
+		band &&
+			"before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-band",
 		className,
 	]}
 >

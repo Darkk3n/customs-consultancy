@@ -1,10 +1,24 @@
 @import "tailwindcss";
 
 @theme {
+   /* Typography — Open Sans is the site-wide default via --font-sans */
+   --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
    --font-dancing: "Dancing Script", cursive;
+
+   /* Brand palette — deep navy base with a sky/teal accent taken from the header artwork */
+   --color-page: #0b1830; /* page background */
+   --color-band: #0f1f3e; /* alternating section background */
+   --color-surface: #11244a; /* cards, headings, name plate */
+   --color-surface-raised: #1a3463; /* borders, hover on surfaces */
+   --color-accent: #6cc3d9; /* buttons, highlights, list markers */
+   --color-accent-hover: #93d6e6;
+   --color-on-accent: #0b1830; /* text on accent backgrounds */
+   --color-fg: #f1f5fb; /* primary text */
+   --color-muted: #b9c7dc; /* secondary text */
 }
 
 /* Custom utility classes go below the @theme block */
 @utility clip-arrow {
-   clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+   /* Fixed 40px point depth so the arrow looks the same at every width */
+   clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 50%, calc(100% - 40px) 100%, 0 100%);
 }

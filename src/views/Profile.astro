@@ -4,9 +4,9 @@ import SectionContainer from "@/components/SectionContainer.astro";
 import { Image } from "astro:assets";
 ---
 
-<SectionContainer split className="items-center text-white">
+<SectionContainer split band className="items-center">
 	<section
-		class="w-full md:w-1/2 space-y-6 text-sm sm:text-base md:text-2xl text-justify"
+		class="w-full md:w-1/2 space-y-6 text-base md:text-lg"
 	>
 		<p>
 			Soy <span class="font-bold">Andrés Aguilar Sánchez</span>, Licenciado en
@@ -27,8 +27,8 @@ import { Image } from "astro:assets";
 			src="/ProfilePic.webp"
 			alt="profile"
 			width="400"
-			height="500"
-			class="rounded-2xl"
+			height="400"
+			class="w-full max-w-sm h-auto rounded-xl shadow-lg shadow-black/30"
 		/>
 		<ProfileTitle />
 	</section>
