@@ -14,22 +14,30 @@ Single-page static marketing site for **Jurídico Aduanero AGS**, a Mexican cust
 - `npm run check` — `astro check` (TypeScript / Astro diagnostics; this is the main correctness check)
 - `npm run lint` — `eslint .` (note: there is currently no `eslint.config.*` in the repo, so this will not work until one is added)
 
-There is no test suite. Both `package-lock.json` and `pnpm-lock.yaml` are committed.
+There is no test suite. Both `package-lock.json` and `pnpm-lock.yaml` are committed; `pnpm install` works, `npm ci` currently fails against the out-of-sync `package-lock.json`. pnpm 10 asks to approve build scripts for `esbuild` and `sharp` (it may write a `pnpm-workspace.yaml` stub for this). Running a build rewrites tracked files in `.astro/`; revert them with `git checkout -- .astro` unless the change is intended.
 
 ## Architecture
 
-- `src/pages/index.astro` is the only page. It wraps `Layout` and stacks the section components from `src/views/` in order (Header → Intro → Profile → AllServices → LegalAdvisory → Management → LegalDefense → Consultancy → Outro). Adding/reordering a page section means editing this file.
-- `src/layouts/Layout.astro` holds `<head>` (SEO meta, Google Fonts for Dancing Script and Open Sans, favicon) and the centered `max-w-7xl` container.
+- `src/pages/index.astro` is the only page. It wraps `Layout` and stacks the section components from `src/views/` in order (Header → Intro → Profile → AllServices → LegalAdvisory → Management → LegalDefense → Consultancy → Outro → Footer). Adding/reordering a page section means editing this file.
+- `src/layouts/Layout.astro` holds `<head>` (SEO meta, one combined Google Fonts request for Dancing Script and Open Sans, favicon), the centered `max-w-7xl` container, and the site-wide `WhatsAppFloat` button. `<main>` has `overflow-x-clip`, which the full-bleed bands depend on.
 - `src/views/*` are page sections; `src/components/*` are the reusable building blocks they share:
-  - `SectionContainer` — standard section wrapper; `split` gives a two-column row on md+, `reverse` flips it, `centered` centers content.
-  - `ArrowContainer` — the arrow-shaped service heading, built with a CSS `clip-path`. Its `icon` prop is a bare filename resolved to `/${icon}.webp` in `public/`.
+  - `SectionContainer` — standard section wrapper with the page's vertical rhythm (`py-12 md:py-20`); `split` gives a two-column row on md+, `reverse` flips it, `centered` centers content, `band` paints a full-viewport-width `bg-band` stripe behind the section via a `before:` pseudo-element. Bands alternate down the page (Profile, LegalAdvisory, LegalDefense, Outro); keep that alternation when adding or reordering sections.
+  - `ArrowContainer` — the arrow-shaped section heading (`<h2>`), using the `clip-arrow` utility with a teal left edge. Its `icon` prop is a bare filename resolved to `/${icon}.webp` in `public/`.
+  - `CtaButton` — the WhatsApp call-to-action used in service sections; button text goes in the slot, `href` defaults to `WHATSAPP_URL`.
+  - `WhatsAppFloat` — fixed bottom-right WhatsApp button, rendered once from `Layout`. The footer has extra bottom padding on mobile so this button doesn't cover it.
   - `SocialMediaIcon` — uses `astro-icon` with Iconify sets (`fa6-brands:*`, `fa6-solid:*`).
-- Images are static files in `public/` referenced by absolute path (e.g. `/Consultancy.webp`), sometimes via `astro:assets` `<Image>`.
-- Contact CTAs link to WhatsApp (`wa.me`) URLs.
+- `src/consts.ts` holds shared values (`WHATSAPP_URL`, `SITE_NAME`); import from there instead of hard-coding the `wa.me` link.
+- Images are static files in `public/` referenced by absolute path (e.g. `/Consultancy.webp`) through `astro:assets` `<Image>`. Because they're plain public paths, Astro doesn't read their dimensions: `width`/`height` must be set by hand to the file's real pixel size (check with `sips -g pixelWidth -g pixelHeight`), or the page shifts while loading. Content photos share `rounded-xl shadow-lg shadow-black/30`.
+- `Header.webp` has the logo and name baked into the image; there's no text-free version of it in the repo.
 
 ## Styling
 
-- Tailwind 4 is wired in through the `@tailwindcss/vite` plugin in `astro.config.mjs` (no `tailwind.config.js`). Theme tokens and custom utilities live in `src/styles/globals.css` using `@theme` (e.g. `--font-dancing`) and `@utility` (e.g. `clip-arrow`).
+- Tailwind 4 is wired in through the `@tailwindcss/vite` plugin in `astro.config.mjs` (no `tailwind.config.js`). Theme tokens and custom utilities live in `src/styles/globals.css` using `@theme` and `@utility`.
+- Colours come only from the brand tokens in `@theme`: `page` (background), `band` (alternating sections), `surface` / `surface-raised` (cards, arrows, borders), `accent` / `accent-hover` (buttons, list markers, hover), `on-accent` (text on accent), `fg` / `muted` (text). Use them as `bg-surface`, `text-muted`, `marker:text-accent`, etc.; don't reintroduce raw Tailwind colours (`gray-900`, `blue-500`) or hex values.
+- `--font-sans` is Open Sans, so it's the default everywhere; `font-dancing` (Dancing Script, weight 700 only) is used for the name plate in `ProfileTitle`.
+- Body text is `text-base md:text-lg`, left-aligned (no `text-justify`). Bulleted lists use `list-disc pl-5 space-y-2 marker:text-accent`.
+- `clip-arrow` has a fixed 40px point; it needs a background colour on the element to be visible.
+- Interactive elements get `focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent`.
 - Component `<style>` blocks that need Tailwind use `@reference "../styles/globals.css"`.
 - Use `class:list` for conditional classes.
 
