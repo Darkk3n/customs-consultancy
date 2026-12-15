@@ -8,13 +8,15 @@ Single-page static marketing site for **Jurídico Aduanero AGS**, a Mexican cust
 
 ## Commands
 
-- `npm run dev` — dev server (`astro dev`)
-- `npm run build` — static build to `dist/`
-- `npm run preview` — serve the built site
-- `npm run check` — `astro check` (TypeScript / Astro diagnostics; this is the main correctness check)
-- `npm run lint` — `eslint .` (note: there is currently no `eslint.config.*` in the repo, so this will not work until one is added)
+- `pnpm dev` — dev server (`astro dev`)
+- `pnpm build` — static build to `dist/`
+- `pnpm preview` — serve the built site
+- `pnpm check` — `astro check` (TypeScript / Astro diagnostics; this is the main correctness check)
+- `pnpm lint` — `eslint .` (note: there is currently no `eslint.config.*` in the repo, so this will not work until one is added)
 
-There is no test suite. Both `package-lock.json` and `pnpm-lock.yaml` are committed; `pnpm install` works, `npm ci` currently fails against the out-of-sync `package-lock.json`. pnpm 10 asks to approve build scripts for `esbuild` and `sharp` (it may write a `pnpm-workspace.yaml` stub for this). Running a build rewrites tracked files in `.astro/`; revert them with `git checkout -- .astro` unless the change is intended.
+There is no test suite.
+
+The project uses **pnpm only**: `pnpm-lock.yaml` is the lockfile and `package.json` pins `"packageManager": "pnpm@10.28.0"`, the version Vercel builds with (newer pnpm switches to it automatically). Don't add a `package-lock.json` or install with npm. pnpm asks to approve build scripts for `esbuild` and `sharp` and may write a `pnpm-workspace.yaml` stub for this; builds work without approving. Running a build rewrites tracked files in `.astro/`; revert them with `git checkout -- .astro` unless the change is intended.
 
 ## Architecture
 
