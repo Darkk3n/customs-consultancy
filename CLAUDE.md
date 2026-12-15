@@ -27,8 +27,12 @@ There is no test suite. Both `package-lock.json` and `pnpm-lock.yaml` are commit
   - `WhatsAppFloat` — fixed bottom-right WhatsApp button, rendered once from `Layout`. The footer has extra bottom padding on mobile so this button doesn't cover it.
   - `SocialMediaIcon` — uses `astro-icon` with Iconify sets (`fa6-brands:*`, `fa6-solid:*`).
 - `src/consts.ts` holds shared values (`WHATSAPP_URL`, `SITE_NAME`); import from there instead of hard-coding the `wa.me` link.
-- Images are static files in `public/` referenced by absolute path (e.g. `/Consultancy.webp`) through `astro:assets` `<Image>`. Because they're plain public paths, Astro doesn't read their dimensions: `width`/`height` must be set by hand to the file's real pixel size (check with `sips -g pixelWidth -g pixelHeight`), or the page shifts while loading. Content photos share `rounded-xl shadow-lg shadow-black/30`.
-- `Header.webp` has the logo and name baked into the image; there's no text-free version of it in the repo.
+- Images live in two places:
+  - `src/assets/` — imported and passed to `<Image>` (e.g. `import fondo from "@/assets/Fondo.png"`). Astro reads their dimensions and outputs optimized, responsive WebP at build time. This needs `sharp`, which is a direct dependency because pnpm doesn't hoist Astro's copy. Prefer this for new images. The hero background (`Fondo.png`) and the white transparent logo (`logo-white.png`, used in the header and footer) are here.
+  - `public/` — referenced by absolute path (e.g. `/Consultancy.webp`) and served as-is. Astro doesn't read their dimensions: `width`/`height` must be set by hand to the file's real pixel size (check with `sips -g pixelWidth -g pixelHeight`), or the page shifts while loading. `ArrowContainer` icons and the `Logo*.svg` favicon files are here.
+- Content photos share `rounded-xl shadow-lg shadow-black/30`.
+- `Header.astro` is an HTML hero: the `Fondo.png` photo with a navy gradient overlay, the logo, the page's `<h1>` (from `SITE_NAME`), and a `CtaButton` (`fullWidth={false}`). The `Intro` section's title is therefore an `<h2>`; keep a single `<h1>` on the page.
+- `Logo.svg` / `Logo2.svg` are auto-traced vectors with an opaque pale background; their light shapes are cut-outs, so the background can't be removed by deleting paths. `logo-white.png` was made by rendering `Logo2.svg` and mapping luminance to alpha.
 
 ## Styling
 
