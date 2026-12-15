@@ -2,7 +2,9 @@
 const { text, icon } = Astro.props;
 ---
 
-<div class="clip-arrow bg-[#051125] flex items-center p-4 pr-16 gap-8">
+<div
+	class="clip-arrow bg-surface-raised border-l-4 border-accent flex items-center p-4 pr-16 gap-6 md:gap-8"
+>
 	<div class="shrink-0 w-24 md:w-28">
 		<img
 			src={`/${icon}.webp`}
@@ -13,20 +15,7 @@ const { text, icon } = Astro.props;
 		/>
 	</div>
 
-	<h2 class="text-white font-bold text-lg md:text-xl uppercase leading-tight">
+	<h2 class="text-fg font-bold text-lg md:text-xl uppercase leading-tight">
 		{text}
 	</h2>
 </div>
-
-<style>
-	.clip-arrow {
-		/* The 40px here defines the depth of the arrow point */
-		clip-path: polygon(
-			0 0,
-			calc(100% - 40px) 0,
-			100% 50%,
-			calc(100% - 40px) 100%,
-			0 100%
-		);
-	}
-</style>

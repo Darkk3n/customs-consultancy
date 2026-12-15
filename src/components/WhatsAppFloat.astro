@@ -1,0 +1,22 @@
+---
+// WhatsAppFloat.astro — fixed contact button that stays visible while scrolling
+import { Icon } from "astro-icon/components";
+import { WHATSAPP_URL } from "@/consts";
+---
+
+<a
+	href={WHATSAPP_URL}
+	target="_blank"
+	rel="noopener noreferrer"
+	aria-label="Escríbenos por WhatsApp"
+	title="Escríbenos por WhatsApp"
+	class:list={[
+		"fixed z-50 right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] md:right-8 md:bottom-8",
+		"flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full",
+		"bg-accent text-on-accent shadow-xl shadow-black/40 ring-4 ring-page/60",
+		"transition-transform duration-200 hover:scale-105 hover:bg-accent-hover motion-reduce:transition-none motion-reduce:hover:scale-100",
+		"focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
+	]}
+>
+	<Icon name="fa6-brands:whatsapp" class="w-8 h-8 md:w-9 md:h-9" aria-hidden="true" />
+</a>

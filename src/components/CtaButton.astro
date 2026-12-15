@@ -1,0 +1,31 @@
+---
+// CtaButton.astro — shared WhatsApp call-to-action used across service sections
+import { Icon } from "astro-icon/components";
+import { WHATSAPP_URL } from "@/consts";
+
+interface Props {
+	href?: string;
+	/** Stretch to the container width (default). Set false for an inline-sized button. */
+	fullWidth?: boolean;
+	className?: string;
+}
+
+const { href = WHATSAPP_URL, fullWidth = true, className } = Astro.props;
+---
+
+<a
+	href={href}
+	target="_blank"
+	rel="noopener noreferrer"
+	class:list={[
+		"group items-center justify-center gap-3 rounded-lg px-5 py-4",
+		fullWidth ? "flex w-full" : "inline-flex",
+		"bg-accent text-on-accent font-semibold text-base md:text-lg text-left leading-snug",
+		"shadow-lg shadow-black/20 transition-colors duration-200 hover:bg-accent-hover",
+		"focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
+		className,
+	]}
+>
+	<Icon name="fa6-brands:whatsapp" class="w-6 h-6 shrink-0" aria-hidden="true" />
+	<span><slot /></span>
+</a>

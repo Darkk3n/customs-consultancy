@@ -15,14 +15,14 @@ const { iconName, link, text, isBold = false } = Astro.props;
 	href={link}
 	target="_blank"
 	rel="noopener noreferrer"
-	class="flex items-center group"
+	class="flex items-center group text-fg rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 >
-	<Icon name={iconName} class="text-white w-8 h-8" />
+	<Icon name={iconName} class="w-8 h-8 shrink-0 transition-colors group-hover:text-accent" />
 	{
 		text && (
 			<span
 				class:list={[
-					"ml-4 text-white text-xl transition-colors group-hover:text-blue-400",
+					"ml-4 text-lg md:text-xl transition-colors group-hover:text-accent",
 					{ "font-bold": isBold },
 				]}
 			>

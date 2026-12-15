@@ -1,0 +1,29 @@
+---
+import logo from "@/assets/logo-white.png";
+import { SITE_NAME } from "@/consts";
+import { Image } from "astro:assets";
+
+const year = new Date().getFullYear();
+---
+
+<footer
+	class="relative isolate w-full px-4 md:px-8 pt-10 pb-24 md:pb-10 before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-surface"
+>
+	<div
+		class="flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left"
+	>
+		<div class="flex flex-col sm:flex-row items-center gap-4">
+			<Image src={logo} alt="" width={192} class="w-20 h-auto" />
+			<div>
+				<p class="font-bold text-lg tracking-tight">{SITE_NAME}</p>
+				<p class="text-sm text-muted">
+					Asesoría y defensa legal en materia aduanera y de comercio exterior.
+				</p>
+			</div>
+		</div>
+		<p class="text-sm text-muted">
+			© {year}
+			{SITE_NAME}. Todos los derechos reservados.
+		</p>
+	</div>
+</footer>

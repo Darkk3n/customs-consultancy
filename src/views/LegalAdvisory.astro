@@ -4,8 +4,8 @@ import SectionContainer from "@/components/SectionContainer.astro";
 import { Image } from "astro:assets";
 ---
 
-<SectionContainer split className="text-white">
-	<section class="w-full md:w-1/2 space-y-4 text-sm sm:text-base md:text-xl">
+<SectionContainer split band>
+	<section class="w-full md:w-1/2 space-y-4 text-base md:text-lg">
 		<ArrowContainer
 			text="Asesoría jurídica en Materia Aduanera y de Comercio Exterior."
 			icon="LegalAdvisoryIndividualIcon"
@@ -14,7 +14,7 @@ import { Image } from "astro:assets";
 			Te proporciono asesoría jurídica especializada relativa al conocimiento,
 			interpretación y aplicación de:
 		</p>
-		<ul class="list-disc list-inside space-y-2 text-left">
+		<ul class="list-disc pl-5 space-y-2 marker:text-accent">
 			<li>Ley Aduanera</li>
 			<li>Ley de Comercio Exterior</li>
 			<li>Código Fiscal de la Federación</li>
@@ -29,7 +29,7 @@ import { Image } from "astro:assets";
 			</li>
 		</ul>
 		<p class="text-left">La Asesoría pueden ser:</p>
-		<ul class="list-disc list-inside space-y-2 text-left">
+		<ul class="list-disc pl-5 space-y-2 marker:text-accent">
 			<li>
 				<strong>Orientación Jurídica Aduanera:</strong> Recibe respuestas y guías
 				para tus dudas legales en materia aduanera y de comercio exterior.
@@ -44,7 +44,7 @@ import { Image } from "astro:assets";
 				cumplimiento de la normatividad legal aplicable.
 			</li>
 		</ul>
-		<p class="text-justify">
+		<p>
 			Con nuestra asesoría especializada, aseguras el cumplimiento normativo de
 			tus operaciones, evitando multas, sanciones y retrasos que puedan impactar
 			negativamente tu negocio.
@@ -54,9 +54,9 @@ import { Image } from "astro:assets";
 		<Image
 			src="/LegalAdvisory.webp"
 			alt="asesoria legal"
-			width={900}
-			height={900}
-			class="rounded-lg object-contain h-auto max-w-full"
+			width={1272}
+			height={987}
+			class="w-full h-auto rounded-xl shadow-lg shadow-black/30"
 		/>
 	</section>
 </SectionContainer>

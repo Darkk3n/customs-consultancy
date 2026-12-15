@@ -1,13 +1,49 @@
 ---
+import CtaButton from "@/components/CtaButton.astro";
+import fondo from "@/assets/Fondo.png";
+import logo from "@/assets/logo-white.png";
+import { SITE_NAME } from "@/consts";
 import { Image } from "astro:assets";
 ---
 
-<div class="w-full overflow-hidden">
+<header
+	class="relative isolate overflow-hidden md:rounded-2xl flex items-center justify-center min-h-[30rem] md:min-h-[36rem] px-6 py-16 text-center"
+>
+	<!-- Background photo, optimized by Astro into responsive WebP -->
 	<Image
-		src="/Header.webp"
-		alt="Header image"
-		width={1080}
-		height={1920}
-		class="w-full h-auto object-cover object-center"
+		src={fondo}
+		alt=""
+		widths={[640, 1024, 1366]}
+		sizes="(min-width: 1280px) 1280px, 100vw"
+		loading="eager"
+		fetchpriority="high"
+		class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
 	/>
-</div>
+	<!-- Navy overlay so white text stays readable over the pale sky -->
+	<div
+		class="absolute inset-0 -z-10 bg-linear-to-b from-page/45 via-page/60 to-page/90"
+		aria-hidden="true"
+	>
+	</div>
+
+	<div class="flex flex-col items-center gap-5 max-w-3xl">
+		<Image
+			src={logo}
+			alt=""
+			width={416}
+			loading="eager"
+			class="w-36 md:w-52 h-auto drop-shadow-lg"
+		/>
+		<h1
+			class="text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight leading-tight drop-shadow-lg"
+		>
+			{SITE_NAME}
+		</h1>
+		<p
+			class="font-dancing text-2xl sm:text-3xl md:text-4xl text-accent-hover drop-shadow"
+		>
+			Mtro. Andrés Aguilar Sánchez
+		</p>
+		<CtaButton fullWidth={false} className="mt-3">Agenda una consulta</CtaButton>
+	</div>
+</header>
